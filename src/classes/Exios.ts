@@ -1,7 +1,7 @@
 import { Base } from "./Base.js";
 import { Response } from "./Response.js";
 
-export class Haxios extends Base{
+export class Exios extends Base{
     showParams(){
         console.log(this.baseURL);
     }

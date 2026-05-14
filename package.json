@@ -1,9 +1,10 @@
 {
-  "name": "haxios",
-  "version": "1.0.0",
-  "description": "Haxios is an attempt to clone axios functionalities and add additional features on top.",
+  "name": "@vatsal_245/exios",
+  "version": "1.0.1",
+  "description": "exios is an attempt to clone axios functionalities and add additional features on top.",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "files": ["dist"],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc"

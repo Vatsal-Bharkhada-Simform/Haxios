@@ -1,5 +1,3 @@
-import { Response } from "./Response.js";
-
 export class Base{
     protected baseURL: string;
     protected timeout: number;

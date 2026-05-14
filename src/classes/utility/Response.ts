@@ -1,4 +1,4 @@
-import type { Status } from "../types/responseTypes.js";
+import type { Status } from "../../types/responseTypes.js";
 
 export class Response{
     protected data: object;

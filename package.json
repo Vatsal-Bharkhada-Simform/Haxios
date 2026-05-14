@@ -19,5 +19,8 @@
   "bugs": {
     "url": "https://github.com/Vatsal-Bharkhada-Simform/Haxios/issues"
   },
-  "homepage": "https://github.com/Vatsal-Bharkhada-Simform/Haxios#readme"
+  "homepage": "https://github.com/Vatsal-Bharkhada-Simform/Haxios#readme",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
 }

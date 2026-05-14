@@ -1,0 +1,23 @@
+{
+  "name": "haxios",
+  "version": "1.0.0",
+  "description": "Haxios is an attempt to clone axios functionalities and add additional features on top.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vatsal-Bharkhada-Simform/Haxios.git"
+  },
+  "keywords": [],
+  "author": "Vatsal Bharkhada",
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Vatsal-Bharkhada-Simform/Haxios/issues"
+  },
+  "homepage": "https://github.com/Vatsal-Bharkhada-Simform/Haxios#readme"
+}

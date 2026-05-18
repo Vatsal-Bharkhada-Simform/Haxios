@@ -13,37 +13,65 @@ export class Exios extends Base{
         this.put = this.put.bind(this);
     }
 
-    override constructUrl(url: string, params?: Record<string, string> | undefined): string {
+
+    // ================ Utility members ===========================================================
+    override constructUrl(url: string, params?: Record<string, string>): string {
         return super.constructUrl(url, params);
     }
 
-    override constructRequest(url: string, type: MethodType, params?: Record<string, string>, body?: Record<string, string>){
+    override constructRequest(url: string, type: MethodType, params?: Record<string, string>, body?: Record<string, any>){
         return super.constructRequest(url, type, params, body);
     }
     
-    async get(url: string, params?: Record<string,string> | undefined): Promise<Response | ExiosError>{
 
+    // ================= Request methods ========================================================
+    async get(url: string, params?: Record<string, any>): Promise<Response>{
         try{
-            let req: globalThis.Response = await fetch(this.constructRequest(url, "GET", params));
-            return await this.handleResponse(req);
+            let req = this.constructRequest(url, "GET", params);
+            let res: globalThis.Response = await fetch(req);
+            return await this.handleResponse(res, req);
         } catch(err) {
-            console.log(err);
-            return new ExiosError(400, "Error while calling API");
+            throw new ExiosError(400, err, "Error while calling API");
         }
-
     }
     
-    async post(url: string, body?: Record<string, string>): Promise<Response>{
-        
-        let req: globalThis.Response = await fetch(this.constructRequest(url, "POST", {}, body));
-
-        return await this.handleResponse(req);
+    async post(url: string, body?: Record<string, any>, params?: Record<string, any>): Promise<Response>{
+        try{
+            let req = this.constructRequest(url, "POST", params, body);
+            let res: globalThis.Response = await fetch(req);
+            return await this.handleResponse(res, req);
+        } catch(err) {
+            throw new ExiosError(400, err, "Error while calling API");
+        }
     }
     
-    async put(url: string, params?: Record<string,string> | undefined, body?: Record<string, string>): Promise<Response>{
+    async put(url: string, body?: Record<string, any>, params?: Record<string, any>): Promise<Response>{
+        try{
+            let req = this.constructRequest(url, "PUT", params, body);
+            let res: globalThis.Response = await fetch(req);
+            return await this.handleResponse(res, req);
+        } catch(err) {
+            throw new ExiosError(400, err, "Error while calling API");
+        }
+    }
+    
+    async patch(url: string, body?: Record<string, any>, params?: Record<string, any>): Promise<Response>{
+        try{
+            let req = this.constructRequest(url, "PATCH", params, body);
+            let res: globalThis.Response = await fetch(req);
+            return await this.handleResponse(res, req);
+        } catch(err) {
+            throw new ExiosError(400, err, "Error while calling API");
+        }
+    }
 
-        let req: globalThis.Response = await fetch(this.constructRequest(url, "PUT", params, body));
-
-        return await this.handleResponse(req);
+    async delete(url: string, params?: Record<string, any>): Promise<Response>{
+        try{
+            let req = this.constructRequest(url, "GET", params);
+            let res: globalThis.Response = await fetch(req);
+            return await this.handleResponse(res, req);
+        } catch(err) {
+            throw new ExiosError(400, err, "Error while calling API");
+        }
     }
 }

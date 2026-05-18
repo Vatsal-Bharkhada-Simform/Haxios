@@ -1,56 +1,49 @@
+import type { MethodType } from "../types/baseTypes.js";
 import { Base } from "./Base.js";
-import { Response } from "./utility/Response.js";
+import { ExiosError } from "./utility/exiosError.js";
+import { Response } from "./utility/exiosResponse.js";
 
 export class Exios extends Base{
-    showParams(): void{
-        console.log(this.baseURL);
+
+    constructor(baseURL: string = "", timeout: number = 0, headers: HeadersInit = {}){
+        super(baseURL, timeout, headers);
+
+        this.get = this.get.bind(this);
+        this.post = this.post.bind(this);
+        this.put = this.put.bind(this);
     }
 
-    async get(url: string, params?: Record<string,string> | undefined): Promise<Response>{
-
-        const queryString = new URLSearchParams(params).toString();
-
-        const URL = `${url}?${queryString}`;
-
-        console.log(URL);
-        
-        let req: globalThis.Response = await fetch(URL);
-
-        if(!req.ok){
-            throw new Error(req.statusText);
-        }
-
-        return new Response(await req.json(), req.status, req.headers, {}, req);
+    override constructUrl(url: string, params?: Record<string, string> | undefined): string {
+        return super.constructUrl(url, params);
     }
 
-    async post(url: string, body?: object): Promise<Response>{
-        
-        let req: globalThis.Response = await fetch(url, {
-            method: "POST",
-            body: JSON.stringify(body) || ""
-        });
-
-        if(!req.ok){
-            throw new Error(req.statusText);
-        }
-
-        return new Response(await req.json(), req.status, req.headers, {}, req);
+    override constructRequest(url: string, type: MethodType, params?: Record<string, string>, body?: Record<string, string>){
+        return super.constructRequest(url, type, params, body);
     }
+    
+    async get(url: string, params?: Record<string,string> | undefined): Promise<Response | ExiosError>{
 
-    async put(url: string, params?: Record<string,string> | undefined): Promise<Response>{
-
-        const queryString = new URLSearchParams(params).toString();
-
-        const URL = `${url}?${queryString}`;
-
-        console.log(URL);
-        
-        let req: globalThis.Response = await fetch(URL);
-
-        if(!req.ok){
-            throw new Error(req.statusText);
+        try{
+            let req: globalThis.Response = await fetch(this.constructRequest(url, "GET", params));
+            return await this.handleResponse(req);
+        } catch(err) {
+            console.log(err);
+            return new ExiosError(400, "Error while calling API");
         }
 
-        return new Response(await req.json(), req.status, req.headers, {}, req);
+    }
+    
+    async post(url: string, body?: Record<string, string>): Promise<Response>{
+        
+        let req: globalThis.Response = await fetch(this.constructRequest(url, "POST", {}, body));
+
+        return await this.handleResponse(req);
+    }
+    
+    async put(url: string, params?: Record<string,string> | undefined, body?: Record<string, string>): Promise<Response>{
+
+        let req: globalThis.Response = await fetch(this.constructRequest(url, "PUT", params, body));
+
+        return await this.handleResponse(req);
     }
 }

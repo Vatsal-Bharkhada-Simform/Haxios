@@ -1,6 +1,6 @@
 {
   "name": "@vatsal_245/exios",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "description": "exios is an attempt to clone axios functionalities and add additional features on top.",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

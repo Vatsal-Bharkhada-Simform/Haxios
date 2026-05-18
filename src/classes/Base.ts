@@ -12,7 +12,7 @@ export class Base{
         this.headers = new Headers(headers);
     }
 
-    constructUrl(url: string, params?: Record<string,string> | undefined) : string{
+    constructUrl(url: string, params?: Record<string,any>) : string{
         if(params){
             const queryString = new URLSearchParams(params).toString();
             url = `${url}?${queryString}`;
@@ -25,7 +25,7 @@ export class Base{
         }
     }
 
-    constructRequest(url: string, type: MethodType, params?: Record<string, string>, body?: Record<string, string>){
+    constructRequest(url: string, type: MethodType, params?: Record<string, any>, body?: Record<string, any>){
         let requestConfig: RequestInit = {
             method: type,
             headers: this.headers,
@@ -40,11 +40,11 @@ export class Base{
         return request;
     }
 
-    async handleResponse(res: globalThis.Response){
+    async handleResponse(res: globalThis.Response, req: globalThis.Request){
         if(!res.ok){
-            throw new ExiosError(res.status, res.statusText);
+            throw new ExiosError(res.status, null, res.statusText);
         }
 
-        return new Response(await res.json(), res.status, res.headers, {}, res);
+        return new Response(await res.json(), res.status, res.headers, {}, req);
     }
 }
